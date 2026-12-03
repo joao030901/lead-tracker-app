@@ -383,8 +383,13 @@ function StudentsPageContent() {
       });
       csv = [headers.join(','), ...rows].join('\r\n');
     } else {
-      const data = studentsToExport.map(s => ({ 
-        'Nome': s.name, 'Matrícula': s.id, 'Curso': s.courseName, 'Situação': s.studentSituation, 'Status': s.isActive ? 'Ativo' : 'Inativo'
+      const data = studentsToExport.map(s => ({
+        'Nome': s.name,
+        'Matrícula': s.id,
+        'Curso': s.courseName,
+        'Celular': s.cellphone || s.phone || '',
+        'Situação': s.studentSituation,
+        'Status': s.isActive ? 'Ativo' : 'Inativo',
       }));
       csv = Papa.unparse(data, { header: true, delimiter: ';' });
     }
